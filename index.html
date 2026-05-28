@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<!-- Declaración DOCTYPE: le indica al navegador que este es un documento HTML5 -->
+<html lang="es">
+
+<head>
+    <!-- =====================================================
+         SECCIÓN HEAD
+         Contiene configuraciones invisibles para el usuario:
+         título de pestaña, favicon, vinculación de CSS, etc.
+         ===================================================== -->
+
+    <!-- Codificación de caracteres: permite tildes y ñ -->
+    <meta charset="UTF-8">
+
+    <!-- Hace que la página se vea bien en celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Mi Página Personal — Chispa</title>
+
+    <!-- Favicon: ícono pequeño que aparece en la pestaña -->
+    <link rel="icon" href="https://fav.farm/🌟" type="image/x-icon">
+
+    <!-- CSS EXTERNO: vinculamos el archivo styles.css -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- CSS INTERNO: va dentro de <style>, en el <head>.
+         Según el TP, debe afectar SOLO a tablas y listas. -->
+    <style>
+        /* --- Estilos de TABLAS (CSS interno) --- */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #2e6da4;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2e6da4;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dce9f5;
+        }
+
+        /* --- Estilos de LISTAS (CSS interno) --- */
+        ul {
+            list-style-type: "★ ";
+            padding-left: 25px;
+            margin-top: 10px;
+        }
+
+        ol {
+            padding-left: 25px;
+            margin-top: 10px;
+        }
+
+        ul li, ol li {
+            margin-bottom: 6px;
+        }
+
+        /* --- Estilos del formulario (CSS interno, extra) --- */
+        form {
+            background-color: #eaf2fb;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #b0cce8;
+        }
+
+        form label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+            color: #1a3c5e;
+        }
+
+        form input[type="text"],
+        form input[type="password"],
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #aac4e0;
+            border-radius: 4px;
+            font-family: Georgia, serif;
+            box-sizing: border-box;
+        }
+
+        form input[type="submit"],
+        form input[type="reset"],
+        form button {
+            margin-top: 16px;
+            margin-right: 10px;
+            padding: 9px 20px;
+            background-color: #2e6da4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+
+        form input[type="submit"]:hover,
+        form button:hover {
+            background-color: #1a3c5e;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER: cabecera con título principal y subtítulo -->
+    <header>
+        <h1>Mi Página Personal</h1>
+        <p>Diseño Web · EEST N°2 · 5°2° Grupo B · 2026</p>
+    </header>
+
+    <!-- NAV: barra de navegación con marcadores internos -->
+    <nav>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#multimedia">Multimedia</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <main>
+
+        <!-- SECCIÓN 1: Sobre mí -->
+        <section id="sobre-mi">
+            <h2>Sobre mí</h2>
+
+            <p>
+                Hola, soy estudiante de 5° año en la EEST N°2.
+                Me interesa la tecnología, la programación y el diseño web.
+            </p>
+
+            <!-- CSS INLINE — Ejemplo 1: color e tamaño sobre un párrafo -->
+            <p style="color: #c0392b; font-size: 1.1em;">
+                Aprender HTML y CSS me parece <b>fundamental</b> para
+                entender cómo funciona la web.
+            </p>
+
+            <p>
+                Mi materia favorita este año es
+                <i>Matemática</i> porque
+                <u>combinamos teoría y práctica</u>.
+            </p>
+
+            <!-- CSS INLINE — Ejemplo 2: sobre un <span> dentro de un párrafo -->
+            <p>
+                En el futuro me gustaría estudiar
+                <span style="font-weight: bold; color: #2e6da4; font-size: 1.05em;">
+                    Ingeniería en Sistemas
+                </span>
+                o algo relacionado con la informática.
+            </p>
+
+            <!-- Vínculo externo: abre en pestaña nueva -->
+            <p>
+                Para aprender más HTML visitá:
+                <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank">
+                    MDN Web Docs (en español)
+                </a>
+            </p>
+
+            <!-- Marcador interno: lleva a la sección de contacto -->
+            <p>
+                ¿Querés escribirme?
+                <a href="#contacto">Ir al formulario de contacto</a>
+            </p>
+        </section>
+
+        <!-- SECCIÓN 2: Multimedia (imagen y video) -->
+        <section id="multimedia">
+            <h2>Multimedia</h2>
+
+            <p><b>Imagen:</b></p>
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/240px-HTML5_logo_and_wordmark.svg.png"
+                alt="Logo oficial de HTML5"
+                width="180"
+            >
+
+            <p style="margin-top: 20px;"><b>Video embebido (YouTube):</b></p>
+            <!-- iframe: permite incrustar un video de YouTube -->
+            <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/rbuYtrNUxg4"
+                title="Tutorial HTML para principiantes"
+                frameborder="0"
+                allowfullscreen>
+            </iframe>
+        </section>
+
+        <!-- SECCIÓN 3: Hobbies con lista ordenada y desordenada -->
+        <section id="hobbies">
+            <h2>Hobbies e intereses</h2>
+
+            <!-- Lista desordenada (viñetas) -->
+            <h3>Actividades que me gustan</h3>
+            <ul>
+                <li>Programar y crear proyectos propios</li>
+                <li>Escuchar música mientras estudio</li>
+                <li>Jugar videojuegos</li>
+                <li>Ver series de ciencia ficción</li>
+            </ul>
+
+            <!-- Lista ordenada (números) -->
+            <h3>Mis lenguajes favoritos (en orden)</h3>
+            <ol>
+                <li>Python — por su simplicidad</li>
+                <li>JavaScript — para la web</li>
+                <li>C++ — lo aprendí en la escuela</li>
+                <li>HTML + CSS — base del diseño web</li>
+            </ol>
+        </section>
+
+        <!-- SECCIÓN 4: Tabla de horarios (mínimo 3x3, con <th>) -->
+        <section id="horarios">
+            <h2>Mis horarios de la semana</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Día</th>
+                        <th>Materia (mañana)</th>
+                        <th>Materia (tarde)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lunes</td>
+                        <td>Sistemas de Redes</td>
+                        <td>Inglés</td>
+                    </tr>
+                    <tr>
+                        <td>Martes</td>
+                        <td>Libre</td>
+                        <td>Anal.Matemático</td>
+                    </tr>
+                    <tr>
+                        <td>Miércoles</td>
+                        <td>Laboratorio de programación</td>
+                        <td>Sistemas Dgiitales</td>
+                    </tr>
+                    <tr>
+                        <td>Jueves</td>
+                        <td>E.F</td>
+                        <td>historia</td>
+                    </tr>
+                    <tr>
+                        <td>Viernes</td>
+                        <td>Lab. Diseño Web</td>
+                        <td>Literatura</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 5: Formulario con todos los campos del TP -->
+        <section id="contacto">
+            <h2>Formulario de contacto</h2>
+
+            <!-- enctype="multipart/form-data" es necesario para adjuntar archivos -->
+            <form action="#" method="post" enctype="multipart/form-data">
+
+                <!-- INPUT DE TEXTO -->
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez">
+
+                <!-- CONTRASEÑA -->
+                <label for="contrasena">Contraseña:</label>
+                <input type="password" id="contrasena" name="contrasena" placeholder="Ingresá tu contraseña">
+
+                <!-- CHECKBOX: se pueden marcar varios a la vez -->
+                <label>¿Qué temas te interesan?</label>
+                <input type="checkbox" id="check1" name="intereses" value="html">
+                <label for="check1" style="display:inline; font-weight:normal;">HTML y CSS</label><br>
+                <input type="checkbox" id="check2" name="intereses" value="js">
+                <label for="check2" style="display:inline; font-weight:normal;">JavaScript</label>
+
+                <!-- RADIOBUTTON: solo se puede elegir uno del grupo -->
+                <label>¿Tenés experiencia previa?</label>
+                <input type="radio" id="radio1" name="experiencia" value="si">
+                <label for="radio1" style="display:inline; font-weight:normal;">Sí</label>
+                <input type="radio" id="radio2" name="experiencia" value="no" style="margin-left:15px;">
+                <label for="radio2" style="display:inline; font-weight:normal;">No</label>
+
+                <!-- TEXTAREA: caja de texto grande -->
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribí tu mensaje acá..."></textarea>
+
+                <!-- SELECT + OPTION: lista desplegable -->
+                <label for="nivel">¿Cuál es tu nivel de HTML?</label>
+                <select id="nivel" name="nivel">
+                    <option value="">-- Seleccioná una opción --</option>
+                    <option value="principiante">Principiante</option>
+                    <option value="intermedio">Intermedio</option>
+                    <option value="avanzado">Avanzado</option>
+                </select>
+
+                <!-- CAMPO PARA ARCHIVOS ADJUNTOS -->
+                <label for="archivo">Adjuntar archivo:</label>
+                <input type="file" id="archivo" name="archivo">
+
+                <!-- CAMPO OCULTO: no se ve pero se envía con el formulario -->
+                <input type="hidden" name="origen" value="pagina_personal_tp4">
+
+                <div style="margin-top: 20px;">
+
+                    <!-- BOTÓN DE IMAGEN: actúa como submit pero con imagen -->
+                    <input
+                        type="image"
+                        src="https://img.shields.io/badge/Enviar%20con%20imagen-%232e6da4?style=for-the-badge"
+                        alt="Botón enviar con imagen"
+                    >
+
+                    <!-- BOTÓN SUBMIT -->
+                    <input type="submit" value="Enviar">
+
+                    <!-- BOTÓN RESET: limpia el formulario -->
+                    <input type="reset" value="Limpiar">
+
+                    <!-- BOTÓN COMÚN: sin acción específica -->
+                    <button type="button">Botón sin acción</button>
+
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: pie de página -->
+    <footer>
+        <p>© 2026 — Mi Página Personal · EEST N°2 · TP N°4</p>
+        <p><a href="#" style="color: #c8ddf0;">↑ Volver al inicio</a></p>
+    </footer>
+
+</body>
+</html>
